@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Retreat | Bienestar y Conexión</title>
+    <meta name="description"
+        content="Un santuario para el descanso y la reconexión con la naturaleza. Retiros de yoga y meditación.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="loader-overlay">
+        <div class="loader-logo">AURA</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">Aura<span class="dot">.</span></div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#experiencias">Experiencias</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto" class="btn-reserve">Reservar</a></li>
+        </ul>
+        <div class="menu-btn">
+            <div class="line"></div>
+            <div class="line"></div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="hero-bg-parallax"></div> <!-- Background Image Holder -->
+        <div class="hero-content fade-in-up">
+            <h1>Reconecta con <br>tu <em>Esencia</em></h1>
+            <p>Un santuario de paz donde la naturaleza y el bienestar se encuentran.</p>
+            <div class="scroll-down">
+                <span>Descubre Más</span>
+                <i class="fa-solid fa-arrow-down-long"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="introduction" class="section intro">
+        <div class="container">
+            <div class="intro-text fade-in-up">
+                <h2>Simplicidad Orgánica</h2>
+                <p>En Aura Retreat, creemos en el poder curativo del silencio y el entorno natural. Nuestros espacios
+                    están diseñados para armonizar con el bosque, utilizando materiales sostenibles y arquitectura
+                    biofílica.</p>
+            </div>
+            <div class="intro-image-grid">
+                <div class="img-box paralax-element" data-speed="0.05"></div>
+                <div class="img-box paralax-element" data-speed="0.1"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencias" class="section services">
+        <div class="container">
+            <h2 class="section-title">Nuestras Experiencias</h2>
+            <div class="cards-wrapper">
+                <div class="glass-card">
+                    <div class="icon-box"><i class="fa-solid fa-spa"></i></div>
+                    <h3>Holistic Spa</h3>
+                    <p>Tratamientos ancestrales con hierbas locales y aguas termales.</p>
+                    <a href="#" class="link-arrow">Ver Detalles <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="glass-card">
+                    <div class="icon-box"><i class="fa-solid fa-leaf"></i></div>
+                    <h3>Yoga en el Bosque</h3>
+                    <p>Prácticas matutinas al aire libre para alinear cuerpo y mente.</p>
+                    <a href="#" class="link-arrow">Ver Detalles <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="glass-card">
+                    <div class="icon-box"><i class="fa-solid fa-utensils"></i></div>
+                    <h3>Gastronomía Consciente</h3>
+                    <p>Platos orgánicos "de la granja a la mesa" preparados con amor.</p>
+                    <a href="#" class="link-arrow">Ver Detalles <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="section quote-banner">
+        <div class="quote-content">
+            <blockquote>"La naturaleza no se apresura, sin embargo, todo se logra."</blockquote>
+            <cite>— Lao Tzu</cite>
+        </div>
+    </section>
+
+    <section id="contacto" class="section contact">
+        <div class="contact-container">
+            <div class="contact-info fade-in-up">
+                <h2>Comienza tu Viaje</h2>
+                <p>Estamos listos para recibirte. Escríbenos para planificar tu estadía perfecta.</p>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Valle Sagrado, Sector El Silencio</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>reservas@auraretreat.com</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+56 9 1234 5678</span>
+                </div>
+            </div>
+            <form class="simple-form fade-in-up">
+                <div class="form-group">
+                    <input type="text" placeholder="Tu Nombre" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Tu Email" required>
+                </div>
+                <div class="form-group">
+                    <select>
+                        <option>Tipo de Retiro</option>
+                        <option>Fin de Semana</option>
+                        <option>Full Week Detox</option>
+                        <option>Pack Parejas</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Mensaje" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Aura.</div>
+            <ul class="footer-links">
+                <li><a href="#">Política de Privacidad</a></li>
+                <li><a href="#">Términos</a></li>
+                <li><a href="#">Instagram</a></li>
+                <li><span>Creado por LMMG</span></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/1234567890?text=Hola,%20me%20interesa%20reservar%20un%20retiro%20en%20Aura"
+        class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
