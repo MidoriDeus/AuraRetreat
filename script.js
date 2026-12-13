@@ -1,76 +1,71 @@
-// AuraRetreat Logic
+// Contacto: reemplazar por el número real del retiro.
+const WHATSAPP = '56912345678';
+const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
-document.addEventListener('DOMContentLoaded', () => {
-    // Loader Logic
-    const loader = document.querySelector('.loader-overlay');
-    setTimeout(() => {
-        loader.classList.add('hidden');
-    }, 1000); // Fake load time
+document.querySelectorAll('.js-wa').forEach((a) => {
+  a.href = waLink('Hola, me interesa reservar un retiro en Aura.');
+});
+document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Navbar Scroll Effect
-    const navbar = document.querySelector('.navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
+// Navbar: fondo sólido al bajar del hero
+const navbar = document.getElementById('navbar');
+const hero = document.getElementById('inicio');
+new IntersectionObserver(([entry]) => {
+  navbar.classList.toggle('scrolled', !entry.isIntersecting);
+}, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
 
-    // Parallax Effect for Hero BG
-    const heroBg = document.querySelector('.hero-bg-parallax');
-    window.addEventListener('scroll', () => {
-        const scrollPosition = window.scrollY;
-        // Move background slower than scroll
-        heroBg.style.transform = `translateY(${scrollPosition * 0.5}px)`;
-    });
+// Menú móvil
+const menuBtn = document.querySelector('.menu-btn');
+const menu = document.getElementById('menu');
+const setMenu = (open) => {
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.querySelector('.sr-only').textContent = open ? 'Cerrar menú' : 'Abrir menú';
+  navbar.classList.toggle('menu-open', open);
+};
+menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && navbar.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); }
+});
 
-    // Fade In on Scroll (Intersection Observer)
-    const observerOptions = {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px"
-    };
+// Los botones de programa preseleccionan el formulario
+const form = document.getElementById('reserva');
+const programa = document.getElementById('f-programa');
+document.querySelectorAll('[data-programa]').forEach((a) => {
+  a.addEventListener('click', () => { if (a.dataset.programa) programa.value = a.dataset.programa; });
+});
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, observerOptions);
+// Fecha mínima: hoy
+const fecha = document.getElementById('f-fecha');
+fecha.min = new Date().toISOString().slice(0, 10);
 
-    const fadeElements = document.querySelectorAll('.fade-in-up');
-    fadeElements.forEach(el => observer.observe(el));
+// Validación y envío por WhatsApp
+const showError = (input, show) => {
+  input.setAttribute('aria-invalid', String(show));
+  const err = document.getElementById('e-' + input.name);
+  err.hidden = !show;
+  if (show) input.setAttribute('aria-describedby', err.id); else input.removeAttribute('aria-describedby');
+};
 
-    // Mobile Menu Toggle
-    const menuBtn = document.querySelector('.menu-btn');
-    const navLinks = document.querySelector('.nav-links');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const { nombre, email, personas, mensaje } = form.elements;
+  const badName = !nombre.value.trim();
+  const badEmail = !/^\S+@\S+\.\S+$/.test(email.value);
+  showError(nombre, badName);
+  showError(email, badEmail);
+  if (badName || badEmail) { (badName ? nombre : email).focus(); return; }
 
-    if (menuBtn) {
-        menuBtn.addEventListener('click', () => {
-            if (navLinks.style.display === 'flex') {
-                navLinks.style.display = 'none';
-            } else {
-                navLinks.style.display = 'flex';
-            }
-        });
-    }
+  const llegada = fecha.value ? new Date(fecha.value + 'T12:00').toLocaleDateString('es-CL', { day: 'numeric', month: 'long' }) : 'fecha por definir';
+  const texto = [
+    `Hola, soy ${nombre.value.trim()} (${email.value}).`,
+    `Quiero consultar por ${programa.value ? `el programa "${programa.value}"` : 'un retiro'} para ${personas.value} ${personas.value === '1' ? 'persona' : 'personas'}, llegada: ${llegada}.`,
+    mensaje.value.trim(),
+  ].filter(Boolean).join('\n');
 
-    // Smooth Scroll for specific anchor limits (optional refinement)
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                // If on mobile, close menu
-                if (window.innerWidth <= 768) {
-                    navLinks.style.display = 'none';
-                }
-
-                target.scrollIntoView({
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
+  window.open(waLink(texto), '_blank', 'noopener');
+  const ok = form.querySelector('.form-ok');
+  ok.textContent = 'Abrimos WhatsApp con tu solicitud. Si no se abrió, escríbenos a reservas@auraretreat.com.';
+  ok.hidden = false;
+  form.reset();
 });
